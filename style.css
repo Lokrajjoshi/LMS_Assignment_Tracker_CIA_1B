@@ -1,0 +1,215 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #222;
+}
+
+nav {
+    background-color: #163b5c;
+    color: white;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h2 {
+    margin: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    background-color: #dceeff;
+    text-align: center;
+    padding: 70px 30px;
+}
+
+.hero h1 {
+    color: #163b5c;
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    max-width: 700px;
+    margin: 0 auto 25px;
+    font-size: 18px;
+}
+
+.btn,
+button {
+    background-color: #1f4e79;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn:hover,
+button:hover {
+    background-color: #123654;
+}
+
+section {
+    padding: 40px 60px;
+}
+
+section h2 {
+    text-align: center;
+    color: #163b5c;
+    margin-bottom: 25px;
+}
+
+.problem-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.problem-box,
+.student-box,
+.preview-card,
+.feature-card,
+form {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.problem-box {
+    width: 45%;
+}
+
+.student-box {
+    max-width: 600px;
+    margin: auto;
+    text-align: center;
+}
+
+.student-box input {
+    padding: 10px;
+    width: 60%;
+    margin: 10px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+}
+
+#welcomeMessage {
+    color: green;
+    font-weight: bold;
+}
+
+form {
+    max-width: 650px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+textarea {
+    height: 90px;
+    resize: vertical;
+}
+
+form button {
+    margin-top: 18px;
+}
+
+#errorMessage {
+    color: red;
+    font-weight: bold;
+}
+
+.preview-card {
+    max-width: 650px;
+    margin: auto;
+    border-left: 5px solid #1f4e79;
+}
+
+.preview-card h3 {
+    color: #163b5c;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    border-left: 5px solid #1f4e79;
+}
+
+footer {
+    background-color: #163b5c;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+@media screen and (max-width: 700px) {
+    nav {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    section {
+        padding: 30px 20px;
+    }
+
+    .problem-container {
+        flex-direction: column;
+    }
+
+    .problem-box {
+        width: 100%;
+    }
+
+    .student-box input {
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LMS Assignment Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+             <!-- for emoji (windows + .) -->
+              <h2>📘Joshi LMS</h2>
+
+           <div>
+                <a href="#home">Home</a>
+                <a href="#problem">Problem</a>
+                <a href="#assignment">Add Assignment</a>
+                <a href="#preview">Preview</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="home" class="hero">
+            <h1>Track Your Assignments Easily🎯</h1>
+            <p>A simple LMS prototype to help students manage assignments, deadlines, and submission status in one place.</p>
+            <a href="#assignment" class="btn">Add Assignment</a>
+        </section>
+
+        <section id="problem" class="problem-section">
+            <h2>Problem and Solution</h2>
+
+            <div class="problem-container">
+                <article class="problem-box">
+                    <h3>Problem</h3>
+                    <p>Although LMS platforms provide assignment details, students may still need a simple personal tracker to note important assignments, deadlines, and current status in one place.</p>
+                </article>
+
+                <article class="problem-box">
+                    <h3>Solution</h3>
+                    <p>This prototype helps students add assignment details, validate the form, and view the assignment information clearly as a preview card.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="student-section">
+            <h2>Student Welcome🎓</h2>
+
+            <div class="student-box">
+                <label for="studentName">Enter Student Name:</label>
+                <input type="text" id="studentName" placeholder="Enter your name">
+                <button type="button" onclick="saveName()">Save Name</button>
+
+                <p id="welcomeMessage"></p>
+            </div>
+        </section>
+
+        <section id="assignment" class="assignment-section">
+            <h2>Add Assignment Details📝</h2>
+
+            <form id="assignmentForm">
+                <label for="assignmentTitle">Assignment Title:</label>
+                <input type="text" id="assignmentTitle" placeholder="Enter assignment title">
+
+                <label for="subject">Subject:</label>
+                <select id="subject">
+                    <option value="">Select Subject</option>
+                    <option value="Full Stack Development">Full Stack Development</option>
+                    <option value="Advanced Database Technologies">Advanced Database Technologies</option>
+                    <option value="Computer Organization and Design">Computer Organization and Design</option>
+                    <option value="C Programming">C Programming</option>
+                </select>
+
+                <label for="dueDate">Due Date🗓️:</label>
+                <input type="date" id="dueDate">
+
+                <label for="status">Status:</label>
+                <select id="status">
+                    <option value="">Select Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Submitted">Submitted</option>
+                </select>
+
+                <label for="description">Description🖊️:</label>
+                <textarea id="description" placeholder="Enter short description"></textarea>
+
+                <p id="errorMessage"></p>
+                <button type="submit">Add Assignment</button>
+            </form>
+        </section>
+
+        <section id="preview" class="preview-section">
+            <h2>Assignment Preview📋</h2>
+            <div id="assignmentPreview" class="preview-card">
+                <p>No assignment added yet. Fill the form and click Add Assignment.</p>
+            </div>
+        </section>
+
+        <section class="features-section">
+            <h2>Concepts Used</h2>
+
+            <div class="features-grid">
+                <article class="feature-card">
+                    <h3>HTML5 Semantics</h3>
+                    <p>header, nav, main, section, article and footer are used.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Responsive CSS</h3>
+                    <p>Flexbox, Grid and media query are used for layout.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Form Validation</h3>
+                    <p>JavaScript checks whether required fields are filled.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h3>LocalStorage API</h3>
+                    <p>Student name and latest assignment details are stored in the browser using LocalStorage.</p>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Joshi LMS Assignment Tracker | CIA Prototype</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
