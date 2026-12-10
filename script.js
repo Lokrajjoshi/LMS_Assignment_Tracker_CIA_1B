@@ -2,11 +2,11 @@ function saveName() {
     let name = document.getElementById("studentName").value;
 
     if (name == "") {
-        document.getElementById("welcomeMessage").innerHTML = "Please enter your name.";
+        document.getElementById("welcomeMessage").textContent = "Please enter your name.";
         document.getElementById("welcomeMessage").style.color = "red";
     } else {
         localStorage.setItem("studentName", name);
-        document.getElementById("welcomeMessage").innerHTML = "Welcome, " + name;
+        document.getElementById("welcomeMessage").textContent = "Welcome, " + name;
         document.getElementById("welcomeMessage").style.color = "green";
     }
 }
@@ -15,9 +15,32 @@ function showSavedName() {
     let savedName = localStorage.getItem("studentName");
 
     if (savedName != null) {
-        document.getElementById("welcomeMessage").innerHTML = "Welcome, " + savedName;
+        document.getElementById("welcomeMessage").textContent = "Welcome, " + savedName;
         document.getElementById("welcomeMessage").style.color = "green";
     }
+}
+
+function renderAssignmentPreview(title, subject, dueDate, status, description, heading) {
+    const preview = document.getElementById("assignmentPreview");
+    preview.replaceChildren();
+
+    const titleElement = document.createElement("h3");
+    titleElement.textContent = heading;
+    preview.appendChild(titleElement);
+
+    [
+        ["Title", title],
+        ["Subject", subject],
+        ["Due Date", dueDate],
+        ["Status", status],
+        ["Description", description]
+    ].forEach(([label, value]) => {
+        const paragraph = document.createElement("p");
+        const labelElement = document.createElement("b");
+        labelElement.textContent = label + ":";
+        paragraph.append(labelElement, " " + value);
+        preview.appendChild(paragraph);
+    });
 }
 
 document.getElementById("assignmentForm").addEventListener("submit", function(event) {
@@ -38,22 +61,15 @@ document.getElementById("assignmentForm").addEventListener("submit", function(ev
     } else if (status == "") {
         alert("Please select status.");
     } else if (description == "") {
-    alert("Please enter assignment description.");
-    } else {  
+        alert("Please enter assignment description.");
+    } else {
         localStorage.setItem("assignmentTitle", title);
         localStorage.setItem("assignmentSubject", subject);
         localStorage.setItem("assignmentDueDate", dueDate);
         localStorage.setItem("assignmentStatus", status);
         localStorage.setItem("assignmentDescription", description);
 
-        document.getElementById("assignmentPreview").innerHTML =
-            "<h3>Assignment Added Successfully</h3>" +
-            "<p><b>Title:</b> " + title + "</p>" +
-            "<p><b>Subject:</b> " + subject + "</p>" +
-            "<p><b>Due Date:</b> " + dueDate + "</p>" +
-            "<p><b>Status:</b> " + status + "</p>" +
-            "<p><b>Description:</b> " + description + "</p>";
-
+        renderAssignmentPreview(title, subject, dueDate, status, description, "Assignment Added Successfully");
         document.getElementById("assignmentForm").reset();
     }
 });
@@ -66,13 +82,7 @@ function showSavedAssignment() {
     let description = localStorage.getItem("assignmentDescription");
 
     if (title != null) {
-        document.getElementById("assignmentPreview").innerHTML =
-            "<h3>Saved Assignment</h3>" +
-            "<p><b>Title:</b> " + title + "</p>" +
-            "<p><b>Subject:</b> " + subject + "</p>" +
-            "<p><b>Due Date:</b> " + dueDate + "</p>" +
-            "<p><b>Status:</b> " + status + "</p>" +
-            "<p><b>Description:</b> " + description + "</p>";
+        renderAssignmentPreview(title, subject, dueDate, status, description, "Saved Assignment");
     }
 }
 
