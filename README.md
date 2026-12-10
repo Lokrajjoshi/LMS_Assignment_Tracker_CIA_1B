@@ -1,3 +1,5 @@
+[![Static Quality Gate](https://github.com/Lokrajjoshi/LMS_Assignment_Tracker_CIA_1B/actions/workflows/quality-gate.yml/badge.svg)](https://github.com/Lokrajjoshi/LMS_Assignment_Tracker_CIA_1B/actions/workflows/quality-gate.yml)
+
 ## Domain : Learning Management System
 
 # LMS Assignment Tracker
