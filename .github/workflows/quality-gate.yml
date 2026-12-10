@@ -1,0 +1,25 @@
+name: Static Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate JavaScript syntax
+        run: node --check script.js
+      - name: Validate required HTML landmarks
+        run: |
+          grep -q '<html lang="en">' index.html
+          grep -q '<main>' index.html
+          grep -q 'id="assignmentForm"' index.html
+          grep -q 'id="assignmentPreview"' index.html
